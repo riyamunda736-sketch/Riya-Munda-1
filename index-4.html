@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio website of Riya Munda — Political Science student, digital skills and AI enthusiast.">
+  <title>Riya Munda | Portfolio</title>
+  <style>
+    :root{
+      --blue:#155eef; --blue-dark:#0b3b9e; --ink:#101828; --muted:#667085;
+      --bg:#f7faff; --white:#fff; --line:#e4eaf2; --shadow:0 18px 50px rgba(16,24,40,.09);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,234,242,.8)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:1.25rem;font-weight:800;letter-spacing:-.04em}
+    .logo span{color:var(--blue)}
+    .nav-links{display:flex;gap:26px;align-items:center;font-size:.92rem;font-weight:600}
+    .nav-links a{color:#475467;transition:.2s}
+    .nav-links a:hover{color:var(--blue)}
+    .menu{display:none;border:0;background:none;font-size:1.6rem;cursor:pointer}
+    .hero{min-height:100vh;display:grid;place-items:center;padding:120px 0 70px;background:
+      radial-gradient(circle at 80% 25%,rgba(21,94,239,.12),transparent 30%),
+      linear-gradient(180deg,#fff 0%,#f7faff 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:18px}
+    .dot{width:8px;height:8px;background:var(--blue);border-radius:50%}
+    h1{font-size:clamp(3rem,7vw,5.7rem);line-height:.98;letter-spacing:-.07em;max-width:800px}
+    h1 span{color:var(--blue)}
+    .hero p{margin:24px 0 30px;color:var(--muted);font-size:1.08rem;max-width:650px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:750;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 8px 22px rgba(21,94,239,.2)}
+    .btn.primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+    .btn.secondary:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+    .profile-wrap{display:grid;place-items:center}
+    .profile{width:min(330px,72vw);aspect-ratio:1;border-radius:32% 68% 55% 45% / 44% 42% 58% 56%;background:#eaf1ff;border:12px solid #fff;box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}
+    .profile::before{content:"RM";font-size:5.5rem;font-weight:900;letter-spacing:-.08em;color:var(--blue)}
+    .profile::after{content:"";position:absolute;inset:18px;border:1px dashed rgba(21,94,239,.3);border-radius:inherit}
+    section{padding:100px 0}
+    .section-head{max-width:680px;margin-bottom:42px}
+    .kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:var(--blue);margin-bottom:9px}
+    h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;line-height:1.05}
+    .lead{color:var(--muted);margin-top:14px}
+    .about{background:#fff}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 8px 28px rgba(16,24,40,.045)}
+    .card h3{margin-bottom:10px;font-size:1.15rem}
+    .card p{color:var(--muted)}
+    .facts{display:grid;gap:14px}
+    .fact{padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+    .fact strong{display:block}
+    .fact span{font-size:.9rem;color:var(--muted)}
+    .timeline{position:relative;margin-left:10px;padding-left:28px;border-left:2px solid #d9e5fb;display:grid;gap:26px}
+    .timeline-item{position:relative}
+    .timeline-item::before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--blue);left:-35px;top:7px;box-shadow:0 0 0 5px #eaf1ff}
+    .timeline-item h3{font-size:1.1rem}
+    .timeline-item .meta{font-size:.9rem;color:var(--blue);font-weight:700;margin:4px 0}
+    .timeline-item p{color:var(--muted)}
+    .skills-section{background:#f7faff}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .skill{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;font-weight:750;transition:.2s}
+    .skill:hover{transform:translateY(-4px);border-color:#b9cdf7;box-shadow:var(--shadow)}
+    .skill small{display:block;color:var(--muted);font-weight:500;margin-top:5px}
+    .experience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eaf1ff;color:var(--blue);font-size:.78rem;font-weight:800;margin-bottom:16px}
+    .coming{background:linear-gradient(135deg,#0f172a,#173b7a);color:#fff}
+    .coming p{color:#d0d5dd}
+    .contact{background:#f7faff}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}
+    .contact-info{display:grid;gap:12px;margin-top:22px}
+    .contact-link{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .contact-link strong{display:block;font-size:.85rem;color:var(--muted)}
+    form{display:grid;gap:14px}
+    input,textarea{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:none;background:#fff}
+    input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,94,239,.1)}
+    textarea{min-height:150px;resize:vertical}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(18px);transition:.65s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 4%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}.menu{display:block}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{padding-top:110px}.profile-wrap{order:-1}
+      .profile{width:240px}
+      .skills{grid-template-columns:repeat(2,1fr)}
+      .experience-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      section{padding:72px 0}.skills{grid-template-columns:1fr}
+      h1{font-size:3.2rem}.actions .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#home">Riya<span>.</span></a>
+        <button class="menu" aria-label="Open menu">☰</button>
+        <div class="nav-links">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a>
+          <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Student · Learner · Future-focused</div>
+          <h1>Hi, I'm <span>Riya Munda.</span></h1>
+          <p>A second-year B.A. Honours Political Science student with a strong interest in digital skills, AI tools, and web designing. I enjoy learning, collaborating, and building new capabilities.</p>
+          <div class="actions">
+            <a class="btn primary" href="#about">Explore My Profile</a>
+            <a class="btn secondary" href="#contact">Let's Connect</a>
+          </div>
+        </div>
+        <div class="profile-wrap reveal">
+          <!-- Replace this initials placeholder with your profile photo if desired:
+               <img class="profile" src="profile.jpg" alt="Riya Munda"> -->
+          <div class="profile" role="img" aria-label="Riya Munda profile placeholder"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">About me</div>
+          <h2>Curious about people, technology, and what I can learn next.</h2>
+          <p class="lead">I am a Political Science student developing my communication, leadership, teamwork, and digital abilities while exploring AI tools and modern web technologies.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card reveal">
+            <h3>My journey</h3>
+            <p>I completed my Class 10 education at St. Ursula English Medium School and my Higher Secondary education at Gurukulam English Medium School. I am currently pursuing B.A. Honours in Political Science at Suryasen College.</p>
+          </div>
+          <div class="facts reveal">
+            <div class="fact"><strong>Current focus</strong><span>B.A. Honours in Political Science · 2nd year</span></div>
+            <div class="fact"><strong>Interests</strong><span>AI tools · Digital skills · Web designing</span></div>
+            <div class="fact"><strong>Strengths</strong><span>Communication · Leadership · Teamwork</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Education</div>
+          <h2>Building a strong academic foundation.</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <h3>B.A. Honours in Political Science</h3>
+            <div class="meta">Suryasen College · Currently in 2nd year</div>
+            <p>Developing an academic foundation in Political Science while exploring digital and AI-related skills alongside my studies.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <h3>Higher Secondary</h3>
+            <div class="meta">Gurukulam English Medium School</div>
+            <p>Completed higher secondary education.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <h3>Class 10</h3>
+            <div class="meta">St. Ursula English Medium School</div>
+            <p>Completed secondary schooling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="skills-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Experience</div>
+          <h2>Learning through real-world experience.</h2>
+        </div>
+        <div class="experience-grid">
+          <article class="card reveal">
+            <span class="tag">Social Work</span>
+            <h3>Social Work Services & Management</h3>
+            <p>Experience with social work services, coordination, and management, supporting the development of responsibility, communication, and teamwork.</p>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Completed Internship</span>
+            <h3>Test Tube Learning</h3>
+            <p>Completed an internship focused on web designing with AI, gaining exposure to AI-assisted digital and web-design concepts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Skills</div>
+          <h2>People skills with a growing digital toolkit.</h2>
+        </div>
+        <div class="skills">
+          <div class="skill reveal">Communication<small>Clear and confident interaction</small></div>
+          <div class="skill reveal">Leadership<small>Taking initiative and responsibility</small></div>
+          <div class="skill reveal">Teamwork<small>Collaborative problem solving</small></div>
+          <div class="skill reveal">Social Work<small>Service and coordination</small></div>
+          <div class="skill reveal">Management<small>Organising and supporting activities</small></div>
+          <div class="skill reveal">Digital Skills<small>Continuously learning</small></div>
+          <div class="skill reveal">AI Tools<small>Exploring practical AI tools</small></div>
+          <div class="skill reveal">Web Design with AI<small>Emerging practical experience</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card coming reveal">
+          <span class="tag" style="background:#fff;color:#155eef">Projects</span>
+          <h2>Projects coming soon.</h2>
+          <p style="margin-top:14px;max-width:650px">I am currently building my digital and AI skills. This space is ready for future web-design, AI, academic, and creative projects as I continue learning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Contact</div>
+          <h2>Let's connect.</h2>
+          <p class="lead">Interested in connecting with me? Feel free to reach out through email or phone.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="contact-info">
+              <a class="contact-link" href="mailto:riyamunda736@gmail.com">
+                <strong>Email</strong>riyamunda736@gmail.com
+              </a>
+              <a class="contact-link" href="tel:983240XXXX">
+                <strong>Phone</strong>983240XXXX
+              </a>
+            </div>
+          </div>
+          <div class="card reveal">
+            <form id="contactForm">
+              <input type="text" name="name" placeholder="Your name" required>
+              <input type="email" name="email" placeholder="Your email" required>
+              <textarea name="message" placeholder="Your message" required></textarea>
+              <button class="btn primary" type="submit">Send Message</button>
+              <p id="formNote" style="font-size:.88rem;color:#667085"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Riya Munda. All Rights Reserved.</span>
+      <span>Made with HTML · CSS · JavaScript</span>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.querySelector('.menu');
+    const navLinks = document.querySelector('.nav-links');
+    menu.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const note = document.getElementById('formNote');
+      note.textContent = 'Thanks! This demo form is ready to connect to an email service or backend.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
